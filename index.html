@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMRIDHI Dashboard | Premium Analytics</title>
+    <!-- Google Fonts: Inter & Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <!-- Leaflet CSS for Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <!-- ApexCharts -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+    <div class="d-flex" id="wrapper">
+        <!-- Sidebar -->
+        <!-- <div class="sidebar border-end" id="sidebar-wrapper">
+            <div class="sidebar-heading border-bottom py-4 px-4">
+                <h4 class="fw-bold m-0"><i class="bi bi-rocket-takeoff text-primary me-2"></i>SMRIDHI</h4>
+            </div>
+            <div class="list-group list-group-flush p-3">
+                <a class="list-group-item list-group-item-action list-group-item-light p-3 active" href="#!"><i class="bi bi-grid-1x2-fill me-3"></i>Dashboard</a>
+                <a class="list-group-item list-group-item-action list-group-item-light p-3" href="#!"><i class="bi bi-folder2-open me-3"></i>Documentation</a>
+                <a class="list-group-item list-group-item-action list-group-item-light p-3" href="#!"><i class="bi bi-gear me-3"></i>Settings</a>
+            </div>
+        </div> -->
+
+        <!-- Page Content -->
+        <div id="page-content-wrapper">
+            <!-- Navbar -->
+            <!-- <nav class="navbar navbar-expand-lg border-bottom bg-white sticky-top py-3">
+                <div class="container-fluid px-4">
+                    <button class="btn btn-light" id="sidebarToggle"><i class="bi bi-list"></i></button>
+                    <div class="ms-auto d-flex align-items-center">
+                        <div class="dropdown me-3">
+                            <button class="btn btn-light position-relative" type="button">
+                                <i class="bi bi-bell"></i>
+                                <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+                            </button>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <img src="https://ui-avatars.com/api/?name=Admin&background=0D6EFD&color=fff" class="rounded-circle me-2" width="32" height="32" alt="">
+                            <div class="d-none d-md-block">
+                                <div class="fw-semibold small">Admin User</div>
+                                <div class="text-muted extra-small" style="font-size: 0.75rem;">Premium Member</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav> -->
+
+            <!-- Main Content -->
+            <div class="container-fluid p-4">
+                <!-- Row 1: Welcome & Stats -->
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-12">
+                        <div class="card welcome-card border-0 shadow-sm overflow-hidden">
+                            <div class="card-body p-4 d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h4 class="fw-bold text-dark">Welcome back, Admin! 👋</h4>
+                                    <p class="text-muted mb-3">Here's what happening with your clusters today.</p>
+                                    <button class="btn btn-primary px-4 py-2" onclick="location.reload()">Refresh the page</button>
+                                </div>
+                                <div class="welcome-img d-none d-md-block">
+                                    <img src="https://mcad.one1sewa.com/mcad_desk/assets/images/user-illustarator-2.png" alt="Welcome Illustration" style="max-height: 150px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KPI mini cards -->
+                    <div class="col-6 col-md-3">
+                        <div class="card stat-card border-0 shadow-sm">
+                            <div class="card-body p-3">
+                                <div class="text-muted small mb-1">Users</div>
+                                <div class="d-flex align-items-center flex-wrap">
+                                    <h4 class="fw-bold mb-0">8.4k</h4>
+                                    <span class="ms-1 badge bg-success-subtle text-success extra-small" style="font-size: 0.65rem;">+16.2%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="card stat-card border-0 shadow-sm">
+                            <div class="card-body p-3">
+                                <div class="text-muted small mb-1">Sessions</div>
+                                <div class="d-flex align-items-center flex-wrap">
+                                    <h4 class="fw-bold mb-0">12k</h4>
+                                    <span class="ms-1 badge bg-success-subtle text-success extra-small" style="font-size: 0.65rem;">+3.9%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="card stat-card border-0 shadow-sm">
+                            <div class="card-body p-3">
+                                <div class="text-muted small mb-1">Avg. Visit</div>
+                                <div class="d-flex align-items-center flex-wrap">
+                                    <h4 class="fw-bold mb-0">0:34</h4>
+                                    <span class="ms-1 badge bg-danger-subtle text-danger extra-small" style="font-size: 0.65rem;">-0.2%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="card stat-card border-0 shadow-sm">
+                            <div class="card-body p-3">
+                                <div class="text-muted small mb-1">Bounce</div>
+                                <div class="d-flex align-items-center flex-wrap">
+                                    <h4 class="fw-bold mb-0">21%</h4>
+                                    <span class="ms-1 badge bg-success-subtle text-success extra-small" style="font-size: 0.65rem;">+7.0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Cluster Management & Sessions -->
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-4 col-md-12">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-header bg-white border-0 pt-4 px-4 d-flex justify-content-between">
+                                <h6 class="fw-bold mb-0">Cluster Management System</h6>
+                                <span class="small text-muted">Clusters Map View</span>
+                            </div>
+                            <div class="card-body">
+                                <div id="map-container" style="height: 250px; border-radius: 8px; overflow: hidden; position: relative;">
+                                    <!-- Leaflet Map will render here -->
+                                </div>
+                                <div class="table-responsive mt-3">
+                                    <table class="table table-sm table-borderless small mb-0">
+                                        <thead>
+                                            <tr class="text-muted border-bottom">
+                                                <th>Duration (Secs)</th>
+                                                <th>Sessions</th>
+                                                <th>Views</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>0-30</td><td>2,250</td><td>4,250</td></tr>
+                                            <tr><td>31-60</td><td>1,501</td><td>2,050</td></tr>
+                                            <tr><td>61-120</td><td>750</td><td>1,600</td></tr>
+                                            <tr><td>121-240</td><td>540</td><td>1,040</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-8 col-md-12">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-header bg-white border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
+                                <h6 class="fw-bold mb-0">Sessions by users in UMS</h6>
+                                <div class="btn-group btn-group-sm bg-light rounded-pill p-1">
+                                    <button class="btn btn-white rounded-pill shadow-sm px-3">ALL</button>
+                                    <button class="btn btn-light rounded-pill px-3">1M</button>
+                                    <button class="btn btn-light rounded-pill px-3">6M</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div id="sessions-chart"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Documents & KPIs -->
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-6">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-header bg-white border-0 pt-4 px-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="fw-bold mb-0">Documents Uploaded in DMS</h6>
+                                    <div class="small">
+                                        <span class="badge bg-light text-dark px-3 py-2 rounded-pill border">ALL 1M 6M 1Y</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col border-end text-center">
+                                        <div class="medium fw-bold text-primary">49% <i class="bi bi-arrow-up-right text-success small"></i></div>
+                                        <div class="extra-small text-muted">Avg. Session</div>
+                                    </div>
+                                    <div class="col border-end text-center">
+                                        <div class="medium fw-bold text-primary">60% <i class="bi bi-arrow-up-right text-success small"></i></div>
+                                        <div class="extra-small text-muted">Conversion Rate</div>
+                                    </div>
+                                    <div class="col text-center">
+                                        <div class="medium fw-bold text-primary">0m 0sec 37% <i class="bi bi-arrow-up-right text-success small"></i></div>
+                                        <div class="extra-small text-muted">Avg. Session Duration</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div id="documents-chart"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-header bg-white border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
+                                <h6 class="fw-bold mb-0">KPIs Monitoring System</h6>
+                                <div class="dropdown">
+                                    <button class="btn btn-link link-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                        SORT BY: Current Week
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div id="kpi-heatmap"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 4: Devices & PSM & Top Pages -->
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-header bg-white border-0 pt-4 px-4">
+                                <h6 class="fw-bold mb-0">Users by Device</h6>
+                            </div>
+                            <div class="card-body">
+                                <div id="devices-chart"></div>
+                                <div class="mt-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-2 small">
+                                        <span><i class="bi bi-circle-fill text-primary me-2"></i> Desktop Users</span>
+                                        <span class="fw-bold">78.56k <span class="text-success ms-2">+2.08%</span></span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center mb-2 small">
+                                        <span><i class="bi bi-circle-fill text-secondary me-2"></i> Mobile Users</span>
+                                        <span class="fw-bold">105.02k <span class="text-danger ms-2">-10.52%</span></span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center mb-2 small">
+                                        <span><i class="bi bi-circle-fill text-info me-2"></i> Tablet Users</span>
+                                        <span class="fw-bold">42.89k <span class="text-danger ms-2">-7.36%</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-header bg-white border-0 pt-4 px-4">
+                                <h6 class="fw-bold mb-0">PSM records overview</h6>
+                                <p class="text-muted small mb-0">TOTAL REFERRALS PAGE</p>
+                            </div>
+                            <div class="card-body">
+                                <h3 class="fw-bold">725,800</h3>
+                                <p class="text-success small"><i class="bi bi-arrow-up-short"></i> 15.72% vs. previous month</p>
+                                <div class="progress-stacked mb-4" style="height: 10px; border-radius: 5px;">
+                                    <div class="progress" role="progressbar" style="width: 25%"><div class="progress-bar bg-primary"></div></div>
+                                    <div class="progress" role="progressbar" style="width: 18%"><div class="progress-bar bg-info"></div></div>
+                                    <div class="progress" role="progressbar" style="width: 23%"><div class="progress-bar bg-success"></div></div>
+                                    <div class="progress" role="progressbar" style="width: 12%"><div class="progress-bar bg-warning"></div></div>
+                                    <div class="progress" role="progressbar" style="width: 22%"><div class="progress-bar bg-secondary"></div></div>
+                                </div>
+                                <div class="small">
+                                    <div class="d-flex justify-content-between mb-2"><span><i class="bi bi-square-fill text-primary extra-small me-2"></i> Google</span> <span>24.58%</span></div>
+                                    <div class="d-flex justify-content-between mb-2"><span><i class="bi bi-square-fill text-info extra-small me-2"></i> YouTube</span> <span>17.51%</span></div>
+                                    <div class="d-flex justify-content-between mb-2"><span><i class="bi bi-square-fill text-success extra-small me-2"></i> Meta</span> <span>23.05%</span></div>
+                                    <div class="d-flex justify-content-between mb-2"><span><i class="bi bi-square-fill text-warning extra-small me-2"></i> Medium</span> <span>12.22%</span></div>
+                                    <div class="d-flex justify-content-between"><span><i class="bi bi-square-fill text-secondary extra-small me-2"></i> Other</span> <span>17.58%</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-header bg-white border-0 pt-4 px-4">
+                                <h6 class="fw-bold mb-0">Top Pages</h6>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-hover small mb-0 align-middle">
+                                        <thead class="bg-light">
+                                            <tr>
+                                                <th class="border-0 px-4 py-3">Active Page</th>
+                                                <th class="border-0 px-4 py-3">Active</th>
+                                                <th class="border-0 px-4 py-3">Users</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="px-4 py-3">/themebrand/skote-25867</td>
+                                                <td class="px-4 py-3 fw-bold text-dark">99</td>
+                                                <td class="px-4 py-3">
+                                                    <div class="d-flex align-items-center">
+                                                        <span class="me-2">25.3%</span>
+                                                        <div class="progress flex-grow-1" style="height: 4px; width: 50px;">
+                                                            <div class="progress-bar bg-primary" style="width: 25.3%"></div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="px-4 py-3">/dashonic/chat-24518</td>
+                                                <td class="px-4 py-3 fw-bold text-dark">86</td>
+                                                <td class="px-4 py-3">
+                                                    <div class="d-flex align-items-center">
+                                                        <span class="me-2">22.7%</span>
+                                                        <div class="progress flex-grow-1" style="height: 4px; width: 50px;">
+                                                            <div class="progress-bar bg-primary" style="width: 22.7%"></div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="px-4 py-3">/skote/timeline-27391</td>
+                                                <td class="px-4 py-3 fw-bold text-dark">64</td>
+                                                <td class="px-4 py-3">
+                                                    <div class="d-flex align-items-center">
+                                                        <span class="me-2">18.7%</span>
+                                                        <div class="progress flex-grow-1" style="height: 4px; width: 50px;">
+                                                            <div class="progress-bar bg-primary" style="width: 18.7%"></div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="px-4 py-3">/themebrand/minia-26441</td>
+                                                <td class="px-4 py-3 fw-bold text-dark">53</td>
+                                                <td class="px-4 py-3">
+                                                    <div class="d-flex align-items-center">
+                                                        <span class="me-2">14.2%</span>
+                                                        <div class="progress flex-grow-1" style="height: 4px; width: 50px;">
+                                                            <div class="progress-bar bg-primary" style="width: 14.2%"></div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS for Map -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
